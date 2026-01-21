@@ -1,9 +1,9 @@
 using System.Globalization;
 using Microsoft.Extensions.Options;
-using NetOcr.Models;
-using NetOcr.Options;
+using TextExtractor.Models;
+using TextExtractor.Options;
 
-namespace NetOcr.Services;
+namespace TextExtractor.Services;
 
 public sealed class FileDocumentStore : IDocumentStore
 {

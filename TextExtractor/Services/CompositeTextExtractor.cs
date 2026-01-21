@@ -1,6 +1,6 @@
-using NetOcr.Models;
+using TextExtractor.Models;
 
-namespace NetOcr.Services;
+namespace TextExtractor.Services;
 
 public sealed class CompositeTextExtractor : IDocumentTextExtractor
 {

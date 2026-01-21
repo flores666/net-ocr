@@ -2,12 +2,11 @@ using b2xtranslator.DocFileFormat;
 using b2xtranslator.OpenXmlLib;
 using b2xtranslator.OpenXmlLib.WordprocessingML;
 using b2xtranslator.StructuredStorage.Reader;
-using NetOcr.Models;
-
+using TextExtractor.Models;
 using OpenXmlWordprocessing = DocumentFormat.OpenXml.Packaging.WordprocessingDocument;
 using OpenXmlText = DocumentFormat.OpenXml.Wordprocessing.Text;
 
-namespace NetOcr.Services.Extractors;
+namespace TextExtractor.Services.Extractors;
 
 public sealed class DocTextExtractor : ITextExtractor
 {

@@ -1,7 +1,7 @@
-using NetOcr.Models;
+using TextExtractor.Models;
 using UglyToad.PdfPig;
 
-namespace NetOcr.Services.Extractors;
+namespace TextExtractor.Services.Extractors;
 
 public sealed class PdfTextExtractor : ITextExtractor
 {

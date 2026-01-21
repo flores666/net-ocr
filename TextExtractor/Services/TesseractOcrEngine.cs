@@ -1,10 +1,10 @@
 using Microsoft.Extensions.Options;
-using NetOcr.Options;
 using TesseractOCR;
 using TesseractOCR.Enums;
+using TextExtractor.Options;
 using Image = TesseractOCR.Pix.Image;
 
-namespace NetOcr.Services;
+namespace TextExtractor.Services;
 
 public sealed class TesseractOcrEngine : IImageOcrEngine
 {

@@ -2,9 +2,9 @@ using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
-using NetOcr.Models;
+using TextExtractor.Models;
 
-namespace NetOcr.Services.Extractors;
+namespace TextExtractor.Services.Extractors;
 
 public sealed class OdtTextExtractor : ITextExtractor
 {

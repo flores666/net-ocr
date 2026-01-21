@@ -1,4 +1,4 @@
-namespace NetOcr.Options;
+namespace TextExtractor.Options;
 
 public sealed class StorageOptions
 {

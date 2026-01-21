@@ -1,8 +1,8 @@
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using NetOcr.Models;
+using TextExtractor.Models;
 
-namespace NetOcr.Services.Extractors;
+namespace TextExtractor.Services.Extractors;
 
 public sealed class DocxTextExtractor : ITextExtractor
 {

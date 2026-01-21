@@ -1,7 +1,7 @@
 ﻿{
   "$schema": "http://json.schemastore.org/launchsettings.json",
   "profiles": {
-    "NetOcr": {
+    "TextExtractor": {
       "commandName": "Project",
       "applicationUrl": "https://localhost:7107;http://localhost:5066",
       "environmentVariables": {

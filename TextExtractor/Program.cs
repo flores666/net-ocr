@@ -1,9 +1,9 @@
 using System.Text;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
-using NetOcr.Options;
-using NetOcr.Services;
-using NetOcr.Services.Extractors;
+using TextExtractor.Options;
+using TextExtractor.Services;
+using TextExtractor.Services.Extractors;
 
 Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 

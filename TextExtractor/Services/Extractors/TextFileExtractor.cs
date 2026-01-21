@@ -1,28 +1,20 @@
-using NetOcr.Models;
+using TextExtractor.Models;
 
-namespace NetOcr.Services.Extractors;
+namespace TextExtractor.Services.Extractors;
 
-public sealed class ImageOcrExtractor : ITextExtractor
+public sealed class TextFileExtractor : ITextExtractor
 {
     private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        ".png",
-        ".jpg",
-        ".jpeg"
+        ".txt"
     };
-
-    private readonly IImageOcrEngine _ocrEngine;
-
-    public ImageOcrExtractor(IImageOcrEngine ocrEngine)
-    {
-        _ocrEngine = ocrEngine;
-    }
 
     public bool CanHandle(DocumentFile document) => SupportedExtensions.Contains(document.Extension);
 
     public async Task<string> ExtractAsync(DocumentFile document, CancellationToken cancellationToken)
     {
         await using var stream = File.OpenRead(document.StoredPath);
-        return await _ocrEngine.ReadAsync(stream, cancellationToken);
+        using var reader = new StreamReader(stream, leaveOpen: false);
+        return await reader.ReadToEndAsync(cancellationToken);
     }
 }

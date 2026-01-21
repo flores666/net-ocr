@@ -1,4 +1,4 @@
-namespace NetOcr.Services;
+namespace TextExtractor.Services;
 
 public interface IImageOcrEngine
 {

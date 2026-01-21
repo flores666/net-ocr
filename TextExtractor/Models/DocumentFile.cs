@@ -1,4 +1,4 @@
-namespace NetOcr.Models;
+namespace TextExtractor.Models;
 
 public sealed record DocumentFile(
     string DocumentId,
