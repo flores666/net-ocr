@@ -8,8 +8,7 @@ public sealed class DocxTextExtractor : ITextExtractor
 {
     private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        ".docx",
-        ".doc"
+        ".docx"
     };
 
     public bool CanHandle(DocumentFile document) => SupportedExtensions.Contains(document.Extension);
