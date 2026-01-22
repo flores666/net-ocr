@@ -1,6 +1,6 @@
 using TextExtractor.Core.Extractor.Models;
 
-namespace TextExtractor.Core.Extractor.Handlers;
+namespace TextExtractor.Core.Extractor.Ocr;
 
 public sealed class ImageOcrExtractor : ITextExtractor
 {
