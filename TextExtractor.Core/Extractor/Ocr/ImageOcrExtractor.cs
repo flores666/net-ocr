@@ -2,7 +2,7 @@ using TextExtractor.Core.Extractor.Models;
 
 namespace TextExtractor.Core.Extractor.Ocr;
 
-public sealed class ImageOcrExtractor : ITextExtractor
+public sealed class ImageOcrExtractor : ITextExtractor, IImageTextExtractor
 {
     private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -23,6 +23,12 @@ public sealed class ImageOcrExtractor : ITextExtractor
     public async Task<string> ExtractAsync(DocumentFile document, CancellationToken cancellationToken)
     {
         await using var stream = File.OpenRead(document.StoredPath);
+        return await _ocrEngine.ExtractAsync(stream, cancellationToken);
+    }
+
+    public async Task<string> ExtractAsync(byte[] image, CancellationToken cancellationToken)
+    {
+        await using var stream = new MemoryStream(image);
         return await _ocrEngine.ExtractAsync(stream, cancellationToken);
     }
 }

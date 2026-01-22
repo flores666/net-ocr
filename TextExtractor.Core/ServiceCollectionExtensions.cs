@@ -21,6 +21,8 @@ public static class ServiceCollectionExtensions
         collection.AddSingleton<ITextExtractor, ImageOcrExtractor>();
 
         collection.AddSingleton<IDocumentTextExtractor, CompositeTextExtractor>();
+
+        collection.AddSingleton<IImageTextExtractor, ImageOcrExtractor>();
         
         collection.AddOptions<Options>().Bind(ocrConfigurationSection);
         
