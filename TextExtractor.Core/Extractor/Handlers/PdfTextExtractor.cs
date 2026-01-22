@@ -32,7 +32,7 @@ public sealed class PdfTextExtractor : ITextExtractor
             foreach (var pdfImage in page.GetImages())
             {
                 var imageText = await _imageTextExtractor.ExtractAsync(pdfImage.RawBytes.ToArray(), cancellationToken);
-                textBuilder.Append(imageText);
+                textBuilder.Append(imageText + Environment.NewLine);
             }
         }
 
