@@ -1,7 +1,7 @@
 namespace TextExtractor.Models;
 
 public sealed record DocumentFile(
-    string DocumentId,
+    Guid DocumentId,
     string OriginalFileName,
     string ContentType,
     string Extension,

@@ -5,14 +5,14 @@ using TextExtractor.Options;
 
 namespace TextExtractor.Services;
 
-public sealed class FileDocumentStore : IDocumentStore
+public sealed class FileDocumentLocalStore : IDocumentStore
 {
     private readonly StorageOptions _options;
-    private readonly ILogger<FileDocumentStore> _logger;
+    private readonly ILogger<FileDocumentLocalStore> _logger;
 
-    public FileDocumentStore(
+    public FileDocumentLocalStore(
         IOptions<StorageOptions> options,
-        ILogger<FileDocumentStore> logger)
+        ILogger<FileDocumentLocalStore> logger)
     {
         _options = options.Value;
         _logger = logger;
@@ -20,14 +20,17 @@ public sealed class FileDocumentStore : IDocumentStore
 
     public async Task<DocumentFile> SaveAsync(IFormFile file, CancellationToken cancellationToken)
     {
-        var documentId = Guid.NewGuid().ToString("N", CultureInfo.InvariantCulture);
+        _logger.LogDebug("Started saving document to store {Name}", file.FileName);
+        
+        var documentId = Guid.NewGuid();
         var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
-        var fileName = $"{documentId}{extension}";
+        var fileName = $"{documentId.ToString("N", CultureInfo.InvariantCulture)}{extension}";
         var dateFolder = DateTime.UtcNow.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture);
         var rootPath = Path.GetFullPath(_options.RootPath);
         var targetFolder = Path.Combine(rootPath, dateFolder);
 
         Directory.CreateDirectory(targetFolder);
+        _logger.LogDebug("Directory for file {Name} created - {Path}", file.FileName, targetFolder);
 
         var tempPath = Path.Combine(targetFolder, $"{fileName}.tmp");
         var finalPath = Path.Combine(targetFolder, fileName);
@@ -37,6 +40,7 @@ public sealed class FileDocumentStore : IDocumentStore
             await file.CopyToAsync(stream, cancellationToken);
         }
 
+        // Нужно для атомарности операции, либо есть готовый файл, либо его нет. Временный можно почистить
         File.Move(tempPath, finalPath);
 
         _logger.LogInformation("Stored document {DocumentId} at {Path}", documentId, finalPath);
